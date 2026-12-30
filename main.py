@@ -59,5 +59,7 @@ def optimize_configurations(request: OptimizationRequest):
     df = pd.DataFrame([config.model_dump() for config in request.configurations])
 
     res = optimize(df, budget=request.budget)
+    res["predicted_runtime"] = res["predicted_runtime"].round(4)
+
 
     return res.to_dict(orient="records")
